@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_customers
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_stores
+    columns:
+      - name: store_id
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_products_supplies
+    columns:
+      - name: product_sku
+        tests:
+          - not_null
+          - unique
+
+  - name: fact_orders_items
+    columns:
+      - name: item_id
+        tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: sku
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products_supplies')
+              field: product_sku

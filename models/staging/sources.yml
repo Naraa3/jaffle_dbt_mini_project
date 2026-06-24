@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: jaffle_shop       # nom qu'on utilisera dans source('jaffle_shop', ...)
+    schema: public           # schéma Neon où se trouvent les tables
+    tables:
+      - name: raw_customers
+      - name: raw_orders
+      - name: raw_items
+      - name: raw_products
+      - name: raw_stores
+      - name: raw_supplies
